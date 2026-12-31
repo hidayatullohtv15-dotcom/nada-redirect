@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>NADA Music</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #0f1115;
+      color: #f3f4f6;
+      display: grid;
+      place-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 24px;
+      text-align: center;
+    }
+    .box { max-width: 420px; }
+    .muted { color: #9ca3af; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2>NADA</h2>
+    <p id="status">Menghubungkan ke server aktif...</p>
+    <p class="muted">Link ini otomatis mengikuti server terbaru.</p>
+  </div>
+  <script>
+    const RAW_URL = "https://gist.githubusercontent.com/hidayatullohtv15-dotcom/e9e1c568ea3a950ff9be0ff7fc2a8c0b/raw/nada_url.json";
+
+    async function go() {
+      try {
+        const res = await fetch(`${RAW_URL}?t=${Date.now()}`, { cache: "no-store" });
+        const data = await res.json();
+        if (data && typeof data.url === "string" && data.url.startsWith("https://")) {
+          window.location.replace(data.url);
+          return;
+        }
+        document.getElementById("status").textContent = "Server NADA sedang offline.";
+      } catch (e) {
+        document.getElementById("status").textContent = "Gagal mengambil alamat server. Coba refresh.";
+      }
+    }
+    go();
+  </script>
+</body>
+</html>
