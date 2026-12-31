@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NADA Music</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; background: #0f1115; color: #f3f4f6; display: grid; place-items: center; min-height: 100vh; margin: 0; padding: 24px; text-align: center; }
+    .box { max-width: 420px; }
+    .muted { color: #9ca3af; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2>Menghubungkan ke NADA Music...</h2>
+    <p class="muted" id="status">Mengambil alamat server aktif.</p>
+  </div>
+  <script>
+    const RAW_URL = "https://gist.githubusercontent.com/hidayatullohtv15-dotcom/8b8de302fd6ce5051cd49eac35d4d23c/raw/nada_url.json";
+    (async () => {
+      try {
+        const res = await fetch(`${RAW_URL}?t=${Date.now()}`, { cache: "no-store" });
+        const data = await res.json();
+        if (data && data.url) {
+          window.location.replace(data.url);
+        } else {
+          document.getElementById("status").textContent = "URL server belum tersedia.";
+        }
+      } catch (e) {
+        document.getElementById("status").textContent = "Gagal mengambil alamat server.";
+      }
+    })();
+  </script>
+</body>
+</html>
